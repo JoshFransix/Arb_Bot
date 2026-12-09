@@ -1,0 +1,9 @@
+{
+	"mq_host": "127.0.0.1",
+	"mq_user": "",
+	"mq_password": "",
+	"rest_from_hour": "0",
+	"rest_from_min": "0",
+	"rest_to_hour": "0",
+	"rest_to_min": "0"
+}

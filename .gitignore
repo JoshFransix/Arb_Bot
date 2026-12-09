@@ -1,0 +1,13 @@
+# Visual Studio cache (locked while VS is open)
+.vs/
+
+# Build output
+bin/
+obj/
+
+# NuGet packages (restored automatically on build)
+packages/
+
+# User-specific files
+*.user
+*.suo

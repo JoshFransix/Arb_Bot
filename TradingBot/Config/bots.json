@@ -1,0 +1,139 @@
+{
+  "bots": [
+    {
+      "id": "lighter_hyper_hg_v2_eth_01",
+      "name": "hg_v2",
+      "params": {
+        "d_lots": {
+          "val": "0.1",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "n_allow_orders_cnt": {
+          "val": 5,
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "b_allow_new_session": {
+          "val": "True",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_open_buy": {
+          "val": "0.8",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_close_buy": {
+          "val": "0.1",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_open_sell": {
+          "val": "0.8",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_close_sell": {
+          "val": "0.1",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_ma_diff": {
+          "val": "0.5",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_pos_step": {
+          "val": "1",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "n_ema_period": {
+          "val": "10",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "n_force_close_cnt": {
+          "val": "10",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "n_new_orders_for_check": {
+          "val": "1",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "n_update_rates_time_ms": {
+          "val": "100",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_slippage": {
+          "val": "10",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_hedge_size_01": {
+          "val": "0.1",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_hedge_size_02": {
+          "val": "0",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        },
+        "d_equity_risk": {
+          "val": "800",
+          "start": 0,
+          "step": 0,
+          "end": 0,
+          "optimize": false
+        }
+      },
+      "products": [
+        {
+          "exchange": "ASTER",
+          "product": "btcusdt"
+        },
+        {
+          "exchange": "HYPER",
+          "product": "BTC"
+        }
+      ]
+    }
+  ]
+}

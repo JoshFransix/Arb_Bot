@@ -1,0 +1,41 @@
+{
+	"exchanges":
+	[
+		{
+			"name" : "ASTER",
+			"params" :
+			{
+				"paper_balance" : 10000
+			},
+			"products" :
+			[
+				{
+					"name" : "btcusdt",
+					"contract_size" : 1,
+					"commission" : 0.00005,
+					"digits" : 2,
+					"min" : 1000,
+					"max" : 1000000
+				}
+			]
+		},
+		{
+			"name" : "HYPER",
+			"params" :
+			{
+				"paper_balance" : 10000
+			},
+			"products" :
+			[
+				{
+					"name" : "BTC",
+					"contract_size" : 1,
+					"commission" : 0.00005,
+					"digits" : 2,
+					"min" : 1000,
+					"max" : 1000000
+				}
+			]
+		}
+	]
+}
