@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using TradingBot.Common;
+using TradingBot.Exchange;
 
 namespace TradingBot.Bot
 {
@@ -141,6 +142,8 @@ namespace TradingBot.Bot
 
             jVars.Add("diff_buy_ma", Math.Round(m_cache_diff_buy.get_ema(ex_n_ema_period), 3));
             jVars.Add("diff_sell_ma", Math.Round(m_cache_diff_sell.get_ema(ex_n_ema_period),3));
+
+            jVars.Add("volatility", Math.Round(get_volatility(), 3));
 
             jVars.Add("ask_1", m_lst_product[_FIRST].ask);
             jVars.Add("bid_1", m_lst_product[_FIRST].bid);
@@ -358,8 +361,6 @@ namespace TradingBot.Bot
             if (CTradingCore.m_eWork_mode == E_WORK_MODE.REALTIME || CTradingCore.is_simulate)
                 C_LOGER.set_bot_vars(get_bot_vars());
 
-            check_volatility();
-
             if (_n_req_pos_check_cnt == ex_n_new_orders_for_check || 
                 (_n_req_pos_check_cnt > 0 && (DateTime.Now - _dt_req_pos_check).TotalSeconds > 1) )
             {
@@ -386,31 +387,21 @@ namespace TradingBot.Bot
             base.onTick();
         }
 
-        private void check_volatility()
+        private double get_volatility()
         {
-            int n_cnt = m_lst_product[_FIRST].get_tick_count();
-            double d_sum = 0;
+            C_PRODUCT product = m_lst_product[_FIRST];
+            int n_cnt = product.get_tick_count();
+            if (n_cnt < 2)
+                return 0;
 
-            for (int i = 0; i < n_cnt; i++)
-            {
-                d_sum += m_lst_product[_FIRST].get_mid();
-            }
-            double d_avg = d_sum / (double) n_cnt;
+            List<double> lst_mid = Enumerable.Range(0, n_cnt)
+                .Select(i => product.get_tick_price(i).get_mid())
+                .ToList();
 
-            d_sum = 0;
-
-            for ( int i = 0; i < n_cnt; i ++ )
-            {
-                d_sum += Math.Pow((d_avg - m_lst_product[_FIRST].get_mid()), 2);
-            }
-
-            d_sum = Math.Sqrt(d_sum);
-
-            double d_std = d_sum / (double) n_cnt;
-
-            double d_lots_std = ex_d_lots * d_std;
-
+            double d_avg = lst_mid.Average();
+            return Math.Sqrt(lst_mid.Average(d_mid => (d_mid - d_avg) * (d_mid - d_avg)));
         }
+
         public override void onDeinit()
         {
             m_cache_diff_buy.clear_data();

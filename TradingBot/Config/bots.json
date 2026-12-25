@@ -1,7 +1,7 @@
 {
   "bots": [
     {
-      "id": "lighter_hyper_hg_v2_eth_01",
+      "id": "aster_hyper_hg_v2_btc_01",
       "name": "hg_v2",
       "params": {
         "d_lots": {
